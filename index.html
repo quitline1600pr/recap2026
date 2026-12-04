@@ -533,21 +533,32 @@
       animation: bob 1.6s ease-in-out infinite;
     }
 
-    /* Section 09: Count Me In 2570 (#s-count-me-in) */
+    /* Section 09: Count Me In 2570 (#s-count-me-in) — Centered Vertical Flow */
     #s-count-me-in {
       background: radial-gradient(circle at 20% 20%, #a4ecc4 0%, var(--mint) 55%, #65c992 100%);
       color: var(--navy);
-      padding: 92px clamp(20px, 7vw, 88px) 76px;
+      padding: 86px clamp(20px, 6vw, 64px) 78px;
     }
 
-    #s-count-me-in .wrap {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(28px, 4.5vw, 60px);
+    #s-count-me-in .cmi-centered-wrap {
+      width: min(740px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    #s-count-me-in .eyebrow {
+      justify-content: center;
+      margin-bottom: 10px;
     }
 
     #s-count-me-in h2 {
-      font-size: clamp(30px, 4.2vw, 54px);
-      line-height: 1.22;
+      font-size: clamp(24px, 3.4vw, 42px);
+      line-height: 1.28;
       font-weight: 900;
       letter-spacing: -0.02em;
       margin-bottom: 14px;
@@ -556,68 +567,9 @@
     #s-count-me-in h2 span {
       display: inline-block;
       background: var(--yellow);
-      padding: 2px 12px;
-      border-radius: 14px;
-    }
-
-    .cmi-lead {
-      font-size: clamp(16px, 1.8vw, 21px);
-      line-height: 1.55;
-      font-weight: 600;
-      color: rgba(37, 47, 109, 0.9);
-      margin-bottom: 24px;
-      max-width: 36ch;
-    }
-
-    .cmi-pledge-btn {
-      border: none;
-      border-radius: 999px;
-      background: #0b0c10;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: clamp(15.5px, 1.8vw, 18px);
-      font-weight: 900;
-      padding: 16px 28px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 14px 30px rgba(11, 12, 16, 0.22);
-      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.2s ease;
-    }
-
-    .cmi-pledge-btn:hover {
-      transform: translateY(-2px);
-      background: var(--navy);
-      box-shadow: 0 18px 34px rgba(37, 47, 109, 0.28);
-    }
-
-    .cmi-pledge-btn.counted {
-      background: var(--navy);
-      box-shadow: 0 14px 30px rgba(37, 47, 109, 0.28);
-    }
-
-    .cmi-user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 14px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(255, 253, 246, 0.85);
       color: var(--navy);
-      font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 6px 16px rgba(37, 47, 109, 0.1);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .cmi-user-badge.visible {
-      opacity: 1;
-      transform: none;
+      padding: 1px 12px;
+      border-radius: 12px;
     }
 
     /* Radial Crowd Ring */
@@ -626,11 +578,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      margin: 4px 0 18px;
     }
 
     .cmi-orbit-stage {
       position: relative;
-      width: min(470px, 100%);
+      width: min(370px, 82vw);
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -656,16 +609,10 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 14px;
+      padding: 12px;
       background: var(--cream);
       color: var(--navy);
       box-shadow: 0 18px 40px rgba(37, 47, 109, 0.16);
-    }
-
-    .cmi-count-label {
-      font-size: clamp(12.5px, 1.4vw, 15px);
-      font-weight: 800;
-      margin-bottom: 2px;
     }
 
     .cmi-count-row {
@@ -677,9 +624,9 @@
 
     .cmi-count-num {
       font-family: var(--font-display);
-      font-size: clamp(32px, 4.4vw, 50px);
+      font-size: clamp(36px, 4.8vw, 54px);
       font-weight: 800;
-      line-height: 1.02;
+      line-height: 1;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       transition: transform 0.25s ease;
@@ -690,15 +637,15 @@
     }
 
     .cmi-count-unit {
-      font-size: clamp(18px, 2.4vw, 26px);
+      font-size: clamp(19px, 2.4vw, 26px);
       font-weight: 900;
     }
 
     .cmi-hub-sub {
       font-size: 11.5px;
       font-weight: 800;
-      opacity: 0.8;
-      margin-top: 4px;
+      opacity: 0.78;
+      margin-top: 6px;
     }
 
     .cmi-people-grid {
@@ -724,15 +671,94 @@
     }
 
     .cmi-person-head {
-      width: clamp(10px, 1.4vw, 15px);
-      height: clamp(10px, 1.4vw, 15px);
+      width: clamp(9px, 1.3vw, 13px);
+      height: clamp(9px, 1.3vw, 13px);
       border-radius: 50%;
     }
 
     .cmi-person-body {
-      width: clamp(15px, 2.1vw, 24px);
-      height: clamp(16px, 2.3vw, 26px);
+      width: clamp(14px, 1.9vw, 21px);
+      height: clamp(15px, 2.1vw, 23px);
       border-radius: 50% 50% 46% 46%;
+    }
+
+    .cmi-question {
+      font-size: clamp(24px, 3.1vw, 36px);
+      line-height: 1.3;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .cmi-pledge-btn {
+      border: none;
+      border-radius: 999px;
+      background: #0b0c10;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      font-weight: 900;
+      padding: 16px 34px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px rgba(11, 12, 16, 0.22);
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .cmi-pledge-btn:hover {
+      transform: translateY(-2px);
+      background: var(--navy);
+      box-shadow: 0 18px 34px rgba(37, 47, 109, 0.28);
+    }
+
+    .cmi-pledge-btn.counted {
+      background: var(--navy);
+      box-shadow: 0 14px 30px rgba(37, 47, 109, 0.28);
+    }
+
+    .cmi-user-badge {
+      margin: 18px auto 0;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: rgba(255, 253, 246, 0.95);
+      border: 2px solid rgba(37, 47, 109, 0.12);
+      color: var(--navy);
+      box-shadow: 0 12px 28px rgba(37, 47, 109, 0.12);
+      max-width: 500px;
+      text-align: center;
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cmi-user-badge.visible {
+      display: block;
+      opacity: 1;
+      transform: none;
+    }
+
+    .cmi-congrats-title {
+      font-size: clamp(16.5px, 1.9vw, 20px);
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .cmi-congrats-title strong {
+      color: var(--orange);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cmi-congrats-msg {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: rgba(37, 47, 109, 0.86);
     }
 
     /* Section 10: Full-Screen Campaign Finale (#s9) — Original Navy/Yellow/Mint Theme */
@@ -1529,33 +1555,29 @@
           <div class="bg-blob" style="width:360px;height:360px;background:#fff100;top:-110px;right:-90px;opacity:0.28;"></div>
           <div class="bg-blob" style="width:320px;height:320px;background:#ffffff;bottom:-110px;left:-90px;opacity:0.22;"></div>
         </div>
-        <div class="wrap">
-          <div class="copy-col reveal-head">
-            <div class="eyebrow"><span class="eyebrow-bar"></span>COUNT ME IN 2570</div>
-            <h2>คุณตั้งเป้าหมาย<br><span>เลิกบุหรี่ในปี 2570</span><br>แล้วหรือยัง?</h2>
-            <p class="cmi-lead">ทุกความตั้งใจเล็กๆ คือจุดเริ่มต้นของการเปลี่ยนแปลง มาร่วมนับหนึ่งและก้าวไปพร้อมกับทุกคน</p>
-            <div>
-              <button class="cmi-pledge-btn" type="button" id="cmi-pledge-btn">ฉันขอตั้งเป้าหมายเลิกบุหรี่</button>
-            </div>
-            <div class="cmi-user-badge" id="cmi-user-badge">✦ นับคุณเป็นคนที่ 201 แล้ว!</div>
-          </div>
-          <div class="art-col">
-            <div class="cmi-orbit-wrap">
-              <div class="cmi-orbit-stage">
-                <div class="cmi-ring-backdrop" aria-hidden="true"></div>
-                <div class="cmi-people-grid anim-orbit" id="cmi-people-grid">
-                  ${cmiPeopleHtml}
+        <div class="cmi-centered-wrap reveal-head">
+          <div class="eyebrow"><span class="eyebrow-bar"></span>COUNT ME IN 2570</div>
+          <h2>มีคนตั้งเป้าหมายเลิกบุหรี่<br><span>ในปี 2570 แล้ว</span></h2>
+          <div class="cmi-orbit-wrap">
+            <div class="cmi-orbit-stage">
+              <div class="cmi-ring-backdrop" aria-hidden="true"></div>
+              <div class="cmi-people-grid anim-orbit" id="cmi-people-grid">
+                ${cmiPeopleHtml}
+              </div>
+              <div class="cmi-center-hub">
+                <div class="cmi-count-row">
+                  <span class="cmi-count-num" id="cmi-count-num" data-n="200">200</span>
+                  <span class="cmi-count-unit">คน</span>
                 </div>
-                <div class="cmi-center-hub">
-                  <div class="cmi-count-label">มีผู้ตั้งเป้าหมายแล้ว</div>
-                  <div class="cmi-count-row">
-                    <span class="cmi-count-num" id="cmi-count-num" data-n="200">200</span>
-                    <span class="cmi-count-unit">คน</span>
-                  </div>
-                  <div class="cmi-hub-sub">เรากำลังเริ่มต้นไปด้วยกัน</div>
-                </div>
+                <div class="cmi-hub-sub">เรากำลังเริ่มต้นไปด้วยกัน</div>
               </div>
             </div>
+          </div>
+          <div class="cmi-question">แล้วคุณล่ะ?</div>
+          <button class="cmi-pledge-btn" type="button" id="cmi-pledge-btn">ตั้งเป้าหมายเลิกบุหรี่</button>
+          <div class="cmi-user-badge" id="cmi-user-badge" aria-live="polite">
+            <div class="cmi-congrats-title">🎉 คุณเป็นหนึ่งใน <strong id="cmi-joined-num">201</strong> คนที่ตั้งใจเลิกบุหรี่</div>
+            <div class="cmi-congrats-msg">ยินดีด้วยกับก้าวแรกที่ยิ่งใหญ่! ทุกความตั้งใจมีความหมาย และสายด่วน 1600 พร้อมอยู่เคียงข้างเป็นกำลังใจให้คุณในทุกวันครับ</div>
           </div>
         </div>
         <button class="hint" type="button" data-next="#s9" aria-label="ไปยังแคมเปญปีใหม่ ฉันคนใหม่">รู้จักแคมเปญปีใหม่ 2570<span>↓</span></button>
@@ -1816,6 +1838,7 @@
 
     const cmiPledgeBtn = document.getElementById('cmi-pledge-btn');
     const cmiCountNum = document.getElementById('cmi-count-num');
+    const cmiJoinedNum = document.getElementById('cmi-joined-num');
     const cmiUserBadge = document.getElementById('cmi-user-badge');
     const cmiPersons = Array.from(document.querySelectorAll('#cmi-people-grid .cmi-person'));
     let cmiBaseCount = 200;
@@ -1840,9 +1863,10 @@
     }
 
     function renderCmiCount(total, animateBump) {
+      const formatted = total.toLocaleString('en-US');
       cmiCountNum.dataset.n = String(total);
-      cmiCountNum.textContent = total.toLocaleString('en-US');
-      cmiUserBadge.textContent = `✦ นับคุณเป็นคนที่ ${total.toLocaleString('en-US')} แล้ว!`;
+      cmiCountNum.textContent = formatted;
+      if (cmiJoinedNum) cmiJoinedNum.textContent = formatted;
       if (animateBump) {
         cmiCountNum.classList.add('bump');
         setTimeout(() => cmiCountNum.classList.remove('bump'), 260);
@@ -1852,8 +1876,8 @@
     function renderJoinedUi(joined) {
       cmiPledgeBtn.classList.toggle('counted', joined);
       cmiPledgeBtn.textContent = joined
-        ? '✓ คุณร่วมตั้งเป้าหมายเลิกบุหรี่ปี 2570 แล้ว!'
-        : 'ฉันขอตั้งเป้าหมายเลิกบุหรี่';
+        ? '✓ ตั้งเป้าหมายเลิกบุหรี่เรียบร้อยแล้ว'
+        : 'ตั้งเป้าหมายเลิกบุหรี่';
       cmiUserBadge.classList.toggle('visible', joined);
     }
 
@@ -1942,7 +1966,7 @@
           }, idx * 14);
         });
       } catch (err) {
-        cmiPledgeBtn.textContent = 'ฉันขอตั้งเป้าหมายเลิกบุหรี่';
+        cmiPledgeBtn.textContent = 'ตั้งเป้าหมายเลิกบุหรี่';
         showToast('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
       } finally {
         cmiBusy = false;
