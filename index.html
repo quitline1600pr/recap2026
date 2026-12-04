@@ -1523,7 +1523,7 @@
     ].join('');
 
     root.insertAdjacentHTML('beforeend', `
-      <section class="story" id="s-count-me-in" data-dark="false" data-label="Count Me In · 1,256 คน">
+      <section class="story" id="s-count-me-in" data-dark="false" data-label="Count Me In 2570">
         <div class="bg-decor">
           <div class="bg-grid"></div>
           <div class="bg-blob" style="width:360px;height:360px;background:#fff100;top:-110px;right:-90px;opacity:0.28;"></div>
@@ -1537,7 +1537,7 @@
             <div>
               <button class="cmi-pledge-btn" type="button" id="cmi-pledge-btn">ฉันขอตั้งเป้าหมายเลิกบุหรี่</button>
             </div>
-            <div class="cmi-user-badge" id="cmi-user-badge">✦ นับคุณเป็นคนที่ 1,257 แล้ว!</div>
+            <div class="cmi-user-badge" id="cmi-user-badge">✦ นับคุณเป็นคนที่ 201 แล้ว!</div>
           </div>
           <div class="art-col">
             <div class="cmi-orbit-wrap">
@@ -1549,7 +1549,7 @@
                 <div class="cmi-center-hub">
                   <div class="cmi-count-label">มีผู้ตั้งเป้าหมายแล้ว</div>
                   <div class="cmi-count-row">
-                    <span class="cmi-count-num" id="cmi-count-num" data-n="1256">1,256</span>
+                    <span class="cmi-count-num" id="cmi-count-num" data-n="200">200</span>
                     <span class="cmi-count-unit">คน</span>
                   </div>
                   <div class="cmi-hub-sub">เรากำลังเริ่มต้นไปด้วยกัน</div>
@@ -1811,14 +1811,14 @@
 
     // Count Me In 2570 Interactive Counter (Google Sheets + Apps Script Ready)
     // นำ Web App URL ที่ได้จากการ Deploy Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่าง
-    const APPS_SCRIPT_URL = '';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwf6KLdkeZ-vV7p4dG3QsC8mo9YiVcRNQLvoWtUDhkiOyCuFvTaQpt8iZvyAbJPCSXK/exec';
     const PLEDGE_STORAGE_KEY = 'ql1600_recap2026_pledged';
 
     const cmiPledgeBtn = document.getElementById('cmi-pledge-btn');
     const cmiCountNum = document.getElementById('cmi-count-num');
     const cmiUserBadge = document.getElementById('cmi-user-badge');
     const cmiPersons = Array.from(document.querySelectorAll('#cmi-people-grid .cmi-person'));
-    let cmiBaseCount = 1256;
+    let cmiBaseCount = 200;
     let cmiJoined = false;
     let cmiBusy = false;
 
@@ -1861,6 +1861,9 @@
     if (readPledgeState()) {
       cmiJoined = true;
       renderJoinedUi(true);
+      if (!APPS_SCRIPT_URL) {
+        renderCmiCount(cmiBaseCount + 1, false);
+      }
     }
 
     // Load live count from Google Sheets when APPS_SCRIPT_URL is configured
