@@ -1577,7 +1577,7 @@
           <button class="cmi-pledge-btn" type="button" id="cmi-pledge-btn">ตั้งเป้าหมายเลิกบุหรี่</button>
           <div class="cmi-user-badge" id="cmi-user-badge" aria-live="polite">
             <div class="cmi-congrats-title">🎉 คุณเป็นหนึ่งใน <strong id="cmi-joined-num">201</strong> คนที่ตั้งใจเลิกบุหรี่</div>
-            <div class="cmi-congrats-msg">ยินดีด้วยกับก้าวแรกที่ยิ่งใหญ่! ทุกความตั้งใจมีความหมาย และสายด่วน 1600 พร้อมอยู่เคียงข้างเป็นกำลังใจให้คุณในทุกวันครับ</div>
+            <div class="cmi-congrats-msg">ยินดีด้วยกับก้าวแรกที่ยิ่งใหญ่! ทุกความตั้งใจมีความหมาย และสายด่วน 1600 พร้อมอยู่เคียงข้างเป็นกำลังใจให้คุณในทุกวัน</div>
           </div>
         </div>
         <button class="hint" type="button" data-next="#s9" aria-label="ไปยังแคมเปญปีใหม่ ฉันคนใหม่">รู้จักแคมเปญปีใหม่ 2570<span>↓</span></button>
@@ -1938,10 +1938,24 @@
         return;
       }
 
-      // Live Google Sheets + Apps Script submission
+      // Optimistic UI: show congratulatory card & animation immediately (0ms wait)
       cmiBusy = true;
-      cmiPledgeBtn.disabled = true;
-      cmiPledgeBtn.textContent = 'กำลังบันทึกเป้าหมาย...';
+      const optimisticTotal = cmiBaseCount + 1;
+      cmiBaseCount = optimisticTotal;
+      cmiJoined = true;
+      savePledgeState(true);
+      renderCmiCount(optimisticTotal, true);
+      renderJoinedUi(true);
+      fireCelebration();
+      showToast('ยินดีด้วย! บันทึกเป้าหมายเลิกบุหรี่ปี 2570 แล้ว (+1)');
+      cmiPersons.forEach((p, idx) => {
+        setTimeout(() => {
+          p.classList.add('pop');
+          setTimeout(() => p.classList.remove('pop'), 320);
+        }, idx * 14);
+      });
+
+      // Sync with Google Sheets + Apps Script in the background
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
@@ -1949,28 +1963,14 @@
           body: JSON.stringify({ action: 'increment', source: 'recap2026' })
         });
         const data = await res.json();
-        const updatedTotal = (typeof data.count === 'number' && Number.isFinite(data.count))
-          ? data.count
-          : cmiBaseCount + 1;
-        cmiBaseCount = updatedTotal;
-        cmiJoined = true;
-        savePledgeState(true);
-        renderCmiCount(updatedTotal, true);
-        renderJoinedUi(true);
-        fireCelebration();
-        showToast('บันทึกเป้าหมายเลิกบุหรี่ปี 2570 เรียบร้อยแล้ว! (+1)');
-        cmiPersons.forEach((p, idx) => {
-          setTimeout(() => {
-            p.classList.add('pop');
-            setTimeout(() => p.classList.remove('pop'), 320);
-          }, idx * 14);
-        });
+        if (typeof data.count === 'number' && Number.isFinite(data.count)) {
+          cmiBaseCount = data.count;
+          renderCmiCount(data.count, false);
+        }
       } catch (err) {
-        cmiPledgeBtn.textContent = 'ตั้งเป้าหมายเลิกบุหรี่';
-        showToast('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+        // Keep optimistic UI visible even if network is slow or offline
       } finally {
         cmiBusy = false;
-        cmiPledgeBtn.disabled = false;
       }
     });
 
